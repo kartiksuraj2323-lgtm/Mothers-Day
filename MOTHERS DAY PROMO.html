@@ -1,0 +1,422 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌸 Happy Mother's Day 🌸</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a0033 0%, #2d1b69 25%, #330066 50%, #2d1b69 75%, #1a0033 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background Hearts */
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(255, 182, 255, 0.4);
+            font-size: 24px;
+            animation: float 7s infinite linear;
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .header {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(4rem, 10vw, 8rem);
+            background: linear-gradient(45deg, #ff1493, #ff69b4, #ffc0cb, #ff1493);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 300% 300%;
+            animation: gradientShift 3s ease infinite, glow 2s ease-in-out infinite alternate, bounce 2s infinite;
+            text-shadow: 
+                0 0 30px rgba(255, 20, 147, 0.8),
+                0 0 60px rgba(255, 105, 180, 0.6),
+                0 0 100px rgba(255, 192, 203, 0.4);
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 20;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes glow {
+            from { 
+                filter: drop-shadow(0 0 40px rgba(255, 20, 147, 0.9));
+                transform: scale(1);
+            }
+            to { 
+                filter: drop-shadow(0 0 80px rgba(255, 105, 180, 0.9));
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+
+        .message-container {
+            background: rgba(20, 0, 51, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 20, 147, 0.3);
+            max-width: 750px;
+            margin: 20px 0;
+            transform: translateY(0);
+            animation: slideUp 1s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 20, 147, 0.05), transparent);
+            transform: rotate(45deg);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .main-message {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            background: linear-gradient(45deg, #ffc0cb, #ff69b4, #ff1493);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.4;
+            min-height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+            position: relative;
+            z-index: 2;
+        }
+
+        .refresh-indicator {
+            font-size: 1.2rem;
+            background: linear-gradient(45deg, #ff69b4, #ffc0cb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 600;
+            margin-top: 25px;
+            opacity: 0;
+            animation: fadeInOut 30s infinite;
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.3);
+        }
+
+        @keyframes fadeInOut {
+            0%, 90% { opacity: 0; }
+            95% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        .stats {
+            margin-top: 35px;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 400;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .countdown {
+            background: linear-gradient(45deg, #ff1493, #ff69b4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            font-size: 1.4rem;
+            text-shadow: 0 0 15px rgba(255, 20, 147, 0.8);
+        }
+
+        .flowers {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 2.5rem;
+            color: rgba(255, 105, 180, 0.6);
+            text-shadow: 0 0 15px rgba(255, 105, 180, 0.4);
+            animation: sway 5s ease-in-out infinite;
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: translateX(0) rotate(0deg) scale(1); }
+            25% { transform: translateX(-8px) rotate(-3deg) scale(1.05); }
+            75% { transform: translateX(8px) rotate(3deg) scale(1.05); }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                font-size: clamp(3rem, 12vw, 5rem);
+                letter-spacing: 1px;
+            }
+            
+            .container { padding: 15px; }
+            .message-container { padding: 30px; margin: 15px; }
+            .main-message { font-size: clamp(1.8rem, 7vw, 2.8rem); }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    <div class="flowers" id="flowers"></div>
+    
+    <div class="container">
+        <h1 class="header">Happy Mother's Day!</h1>
+        
+        <div class="message-container">
+            <div class="main-message" id="mainMessage">
+                Loading a special message for Mom...
+            </div>
+            <div class="refresh-indicator" id="refreshIndicator">
+                ✨ New message loading in <span id="countdown">30</span> seconds... ✨
+            </div>
+            <div class="stats">
+                <div>Opened <span id="visitCount">0</span> times today</div>
+                <div id="timeDisplay"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mother's Day Messages - 50+ unique messages
+        const messages = [
+            "To the world, you are a mother. To our family, you are the world. 💖",
+            "A mother's love is more beautiful than all the flowers in the world. 🌸",
+            "Mom, you are my sunshine on cloudy days and my strength when I'm weak. ☀️",
+            "Behind every great child is a mom who never gives up! 🥰",
+            "Your hugs heal everything, Mom. Thank you for being my safe place. 🤗",
+            "Mom, you turned our house into a home filled with love. 🏡❤️",
+            "God gave us a wonderful mother because He knew we'd need one! 🙏",
+            "Your smile lights up our world brighter than the sun. 😊✨",
+            "Mom, you are the heartbeat of our family. 💓",
+            "Thank you for loving me through all my mistakes and celebrating all my wins! 🎉",
+            "You taught me how to love, laugh, and live with joy. 🥳",
+            "Mom, your wisdom is my greatest treasure. 💎",
+            "Every day with you feels like a warm hug. 🤗",
+            "You make ordinary moments magical. ✨",
+            "Mom, you are my first friend, my best teacher, and my forever hero. 🦸‍♀️",
+            "Your love is the melody that makes life beautiful. 🎵",
+            "Thank you for being my biggest cheerleader! 📣",
+            "Mom, you make the world a softer, kinder place. 🌍",
+            "Your gentle hands hold our family's dreams. ✋💫",
+            "To Mom: You are loved more than words can say! 💌",
+            "You gave me life, but more importantly, you gave me love. 🌱❤️",
+            "Mom, your laughter is my favorite sound. 😂",
+            "You are the glue that holds our family together. 🧡",
+            "Thank you for always believing in me, even when I doubted myself. 🌟",
+            "Mom, you make every day feel like a celebration! 🎈",
+            "Your love is my anchor in life's storms. ⚓",
+            "To the woman who makes miracles happen every day. ✨",
+            "Mom, you are my compass, guiding me through life. 🧭",
+            "Your heart is big enough to hold all our dreams. 💖",
+            "Thank you for teaching me that love never gives up. 🌈",
+            "Mom, you are the definition of unconditional love. 💕",
+            "Every bedtime story you read planted seeds of wonder in my heart. 📚",
+            "You make growing up look easy and beautiful. 🌺",
+            "Mom, your prayers are my protection. 🙏",
+            "Thank you for being my soft place to land. 🛋️",
+            "You turned my tears into smiles and my fears into courage. 😊",
+            "Mom, you are my forever Valentine. 💝",
+            "Your love writes the most beautiful story of my life. 📖",
+            "Thank you for loving me at my messiest. 🧹❤️",
+            "Mom, you make ordinary days extraordinary. 🌟",
+            "You are the warmth in our home and the light in our hearts. 🕯️",
+            "To Mom: You make the world more beautiful just by being you. 🌸",
+            "Your love is the foundation of everything good in me. 🏗️",
+            "Mom, you are my greatest adventure. 🗺️",
+            "Thank you for always having my back! 🛡️",
+            "You make love look so effortless and beautiful. 💃",
+            "Mom, your faith in me makes me believe in myself. 🌈",
+            "You are the heartbeat behind all our happy memories. 💓",
+            "Thank you for being my constant through all the changes. ⚖️",
+            "Mom, you are my favorite place to be. 🏠",
+            "Your love is the greatest gift I'll ever receive. 🎁"
+        ];
+
+        let visitCount = 0;
+        let lastVisitDate = localStorage.getItem('lastVisitDate') || '';
+        let currentDate = new Date().toDateString();
+        let refreshCountdown = 30;
+
+        // Check if it's a new day
+        if (lastVisitDate !== currentDate) {
+            localStorage.setItem('visitCount', '0');
+            localStorage.setItem('lastVisitDate', currentDate);
+            visitCount = 0;
+        } else {
+            visitCount = parseInt(localStorage.getItem('visitCount') || '0');
+        }
+
+        function generateNewMessage() {
+            const randomIndex = Math.floor(Math.random() * messages.length);
+            const message = messages[randomIndex];
+            
+            const messageEl = document.getElementById('mainMessage');
+            messageEl.style.opacity = '0';
+            messageEl.style.transform = 'scale(0.9)';
+            
+            setTimeout(() => {
+                messageEl.textContent = message;
+                messageEl.style.transition = 'all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+                messageEl.style.opacity = '1';
+                messageEl.style.transform = 'scale(1)';
+            }, 250);
+            
+            visitCount++;
+            localStorage.setItem('visitCount', visitCount.toString());
+            updateStats();
+            
+            // Reset countdown
+            refreshCountdown = 30;
+            startCountdown();
+        }
+
+        function updateStats() {
+            document.getElementById('visitCount').textContent = visitCount;
+            const now = new Date();
+            document.getElementById('timeDisplay').textContent = 
+                `Last message: ${now.toLocaleTimeString()}`;
+        }
+
+        function startCountdown() {
+            const countdownEl = document.getElementById('countdown');
+            const interval = setInterval(() => {
+                refreshCountdown--;
+                countdownEl.textContent = refreshCountdown;
+                
+                if (refreshCountdown <= 0) {
+                    clearInterval(interval);
+                    generateNewMessage();
+                }
+            }, 1000);
+        }
+
+        function createFloatingHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            const hearts = ['💖', '💕', '💗', '💝', '🌸', '🌺', '🌷', '✨', '💎', '🌟'];
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+                heart.style.animationDelay = Math.random() * 2 + 's';
+                heartsContainer.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 8000);
+            }, 250);
+        }
+
+        function createFlowers() {
+            const flowersContainer = document.getElementById('flowers');
+            const flowers = ['🌸', '🌺', '🌹', '🌷', '🌻', '🌼', '💐'];
+            
+            for (let i = 0; i < 12; i++) {
+                const flower = document.createElement('div');
+                flower.className = 'flower';
+                flower.innerHTML = flowers[Math.floor(Math.random() * flowers.length)];
+                flower.style.left = Math.random() * 100 + '%';
+                flower.style.top = Math.random() * 100 + '%';
+                flower.style.animationDelay = Math.random() * 5 + 's';
+                flower.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                flowersContainer.appendChild(flower);
+            }
+        }
+
+        // Initialize
+        window.addEventListener('load', () => {
+            generateNewMessage();
+            createFloatingHearts();
+            createFlowers();
+            updateStats();
+        });
+    </script>
+</body>
+</html>
